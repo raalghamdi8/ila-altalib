@@ -1,0 +1,193 @@
+/*
+VOICE: دافئ، صوت أب وأستاذ يحكي قصص طلابه؛ هادئ ومريح للقراءة الطويلة على الجوال.
+IDEA: دفتر لاعب مرسوم بالرصاص — خريطة مراحل في الرئيسية، وصفحة كتاب لكل محطة.
+PICTURE: رسومات الكتاب نفسها بالرصاص، وعناوين الفصول بخطها اليدوي، وأيقونات المحطات.
+COLOUR and TYPE: ورق أبيض دافئ وحبر فحمي، وذهبي «نقطة الراحة» لمسة وحيدة. نسخ للنص، رقعة للعنوان، بلكس للواجهة.
+LAYOUT: عمود قراءة واحد بعرض مريح؛ الرئيسية: غلاف + عنوان ثم خريطة من ثلاث مراحل.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f0,#151513);--paper:light-dark(#fffdf9,#1d1c1a);--ink:light-dark(#1c1b19,#ecE8df);
+--mute:light-dark(#68645c,#a8a297);--line:light-dark(#e3ded3,#33312c);--gold:light-dark(#9a6a12,#e0b45a);
+--goldbg:light-dark(#f6ecd6,#2b2416);--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--read:"Noto Naskh Arabic","Amiri",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--read);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto}
+
+/* شريط علوي */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);font-family:var(--ui);font-size:15px}
+.brand{font:700 22px/1 "Aref Ruqaa",var(--read);text-decoration:none}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mute)}
+.top nav a:hover{background:var(--goldbg);color:var(--ink)}
+.bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:6;pointer-events:none}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+
+/* أزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;
+font:600 16px/1.2 var(--ui);text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--gold)}
+.btn.main:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* الرئيسية */
+.hero{padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(20px,4vw,48px)}
+.hw{max-width:1140px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.by{font:600 15px/1.4 var(--ui);color:var(--gold);margin:0 0 6px}
+.hero h1{font:700 clamp(46px,7vw,84px)/1.15 "Aref Ruqaa",var(--read);margin:0}
+.sub{font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin:6px 0 18px;color:var(--mute)}
+.lede{font-size:18px;max-width:34em;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.resume{font:15px/1.5 var(--ui);margin:16px 0 0}
+.resume a{color:var(--gold);font-weight:600}
+.facts{font:14px/1.5 var(--ui);color:var(--mute);margin:18px 0 0}
+.cover{margin:0;justify-self:center;max-width:400px;width:100%}
+.cover img{display:block;width:100%;border-radius:6px;box-shadow:0 1px 0 var(--line),0 24px 48px -20px rgb(0 0 0/.35);transform:rotate(-1.5deg)}
+
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);background:var(--paper);border-top:1px solid var(--line)}
+.w{max-width:1140px;margin:auto}
+.sec{font:700 clamp(32px,4vw,44px)/1.2 "Aref Ruqaa",var(--read);margin:0}
+.secsub{color:var(--mute);max-width:40em;margin:8px 0 22px}
+.pre{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;font:15px/1.4 var(--ui)}
+.pre a{display:block;padding:10px 16px;border:1px dashed var(--line);border-radius:999px;text-decoration:none}
+.pre a:hover{border-color:var(--gold)}
+.post{margin:22px 0 0}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stage{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:18px 16px 10px}
+.stage header p{margin:0;font:600 14px/1.4 var(--ui);color:var(--gold)}
+.stage h3{margin:2px 0 0;font:700 30px/1.3 "Aref Ruqaa",var(--read)}
+.stage header span{display:block;font:14px/1.5 var(--ui);color:var(--mute);margin-bottom:10px}
+.stations{list-style:none;margin:0;padding:0}
+.stations a{display:grid;grid-template-columns:44px 30px 1fr;align-items:center;gap:10px;padding:10px 6px;text-decoration:none;
+border-top:1px solid var(--line);line-height:1.45;font-size:16.5px;min-height:56px}
+.stations a:hover .t{color:var(--gold)}
+.stations img{width:44px;height:44px;object-fit:contain}
+.stations .n{font:600 14px/1 var(--ui);color:var(--mute);text-align:center}
+.stations a.done .n{color:var(--gold)}
+.stations a.done .n::after{content:" ✓"}
+
+/* صفحة القراءة */
+.read{max-width:740px;margin:auto;padding:clamp(24px,5vw,56px) max(5vw,18px) 24px}
+.chead{text-align:center;margin-bottom:clamp(24px,4vw,44px)}
+.kick{font:600 14px/1.5 var(--ui);color:var(--gold);margin:0 0 14px}
+.timg{display:block;margin:0 auto;max-height:200px;width:auto;border-radius:10px}
+.chead h1{font:700 clamp(34px,5vw,48px)/1.25 "Aref Ruqaa",var(--read);margin:0;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.meta{font:14px/1.5 var(--ui);color:var(--mute);margin:12px 0 0}
+.prose{font-size:clamp(17px,1.2vw + 12px,19px);line-height:2}
+.prose p{margin:0 0 1.05em}
+.prose h2{position:relative;font:700 1.3em/1.5 var(--read);margin:1.8em 0 .6em;text-wrap:balance}
+.prose h2 .hl{position:absolute;inset-inline-start:-1.2em;color:var(--line);text-decoration:none;font-family:var(--ui);opacity:0;transition:opacity .2s}
+.prose h2:hover .hl{opacity:1;color:var(--gold)}
+.prose ul,.prose ol{padding-inline-start:1.4em}
+.fig{margin:1.6em 0;text-align:center}
+.fig img{border-radius:8px}
+.prose .pull{font-size:1.15em;line-height:1.8;font-weight:600;border-inline-start:3px solid var(--gold);padding:.2em 1em;margin:1.6em 0}
+.quote{margin:1.6em 0;padding:1em 1.2em;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.quote p:last-child{margin:0}
+.box{margin:2em 0;padding:1.1em 1.3em;border-radius:14px;font-size:.95em}
+.box h3{margin:0 0 .5em;font:600 15px/1.4 var(--ui)}
+.box p:last-child,.box ol:last-child{margin-bottom:0}
+.task{background:var(--paper);border:1.5px dashed var(--line)}
+.task h3{color:var(--mute)}
+.take{background:var(--goldbg);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.take h3{color:var(--gold)}
+.take p{font-size:1.12em;font-weight:600;line-height:1.8}
+.quest{list-style:none;padding:0;margin:1.6em 0}
+.quest li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line);font-size:.95em}
+.quest img{width:72px}
+.tbl{overflow-x:auto}
+.fnref{text-decoration:none;color:var(--gold);font-family:var(--ui);font-size:.8em}
+.notes{border-top:1px solid var(--line);margin-top:2.5em;padding-top:1em;font:14.5px/1.8 var(--ui);color:var(--mute)}
+.notes h2{font-size:15px;margin:0 0 .4em;color:var(--ink)}
+.notes ol{padding-inline-start:1.4em}
+.notes a{overflow-wrap:anywhere}
+.notes .back{text-decoration:none;color:var(--gold)}
+
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2.4em 0 1.4em;padding:16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font:15px/1.3 var(--ui)}
+.share span{flex:1 0 100%;color:var(--mute);font-size:14px}
+.share a,.share button{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.pn a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;line-height:1.5;font-size:16px}
+.pn a:hover{border-color:var(--gold)}
+.pn small{display:block;font:13px/1.4 var(--ui);color:var(--mute)}
+.pn .next{text-align:left}
+
+.foot{border-top:1px solid var(--line);padding:32px max(5vw,16px);font:14px/1.7 var(--ui);color:var(--mute);background:var(--bg)}
+.fw{max-width:1140px;margin:auto}
+.foot p{margin:0 0 6px}
+.ft{font:700 24px/1.4 "Aref Ruqaa",var(--read);color:var(--ink)}
+.ft span{display:block;font:14px/1.5 var(--ui);color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0!important}
+.lic{font-size:13px}
+
+/* الوضع الليلي: الرسومات بالأبيض والأسود تُعكس، والصور الواقعية تُخفَّف */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .timg,:root:not([data-theme=light]) .stations img,:root:not([data-theme=light]) .quest img,:root:not([data-theme=light]) .chead img{filter:invert(.9) hue-rotate(180deg)}
+:root:not([data-theme=light]) .fig img{filter:brightness(.85)}}
+:root[data-theme=dark] .timg,:root[data-theme=dark] .stations img,:root[data-theme=dark] .quest img{filter:invert(.9) hue-rotate(180deg)}
+:root[data-theme=dark] .fig img{filter:brightness(.85)}
+
+@media (max-width:900px){.stages{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+.hw{grid-template-columns:minmax(0,1fr)}
+.cover{order:-1;max-width:220px}
+.hero{text-align:center}.cta{justify-content:center}.lede{margin-inline:auto}
+.brand{font-size:19px}.top nav a{padding:8px}
+.pn{grid-template-columns:minmax(0,1fr)}.pn .next{text-align:right}
+.quest li{grid-template-columns:52px 1fr}.quest img{width:52px}
+.prose h2 .hl{display:none}}
+@media (prefers-reduced-motion:no-preference){.cover img{transition:transform .4s}.cover img:hover{transform:rotate(0)}}
+@media print{.top,.bar,.share,.pn,.foot{display:none}body{background:#fff}}
+.quest .go{display:inline-block;margin-top:4px;font:600 14px/1.6 var(--ui);color:var(--gold);text-decoration:none}
+.quest .go:hover{text-decoration:underline}
+.press{text-align:center;margin:2em 0}
+.press .btn{font-size:18px;min-width:220px}
+body[data-page=front] .quote{text-align:center;background:none;border:0;font-size:1.05em}
+@media (prefers-color-scheme:light){.fig img{mix-blend-mode:multiply}}
+:root[data-theme=light] .fig img{mix-blend-mode:multiply}
+:root[data-theme=dark] .fig img{mix-blend-mode:normal}
+@media (prefers-color-scheme:light){.quest img{mix-blend-mode:multiply}}
+:root[data-theme=light] .quest img{mix-blend-mode:multiply}
+/* فيديو داخل الفصل: لا يُحمَّل يوتيوب إلا عند الضغط */
+.video{margin:1.8em 0}
+.vplay{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;
+background:radial-gradient(circle at 50% 50%,#3a362f,#1c1b19)}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35)}
+.pbtn{position:absolute;inset:50% auto auto 50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--gold);box-shadow:0 8px 24px rgb(0 0 0/.35)}
+.pbtn::after{content:"";position:absolute;top:22px;left:28px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+.vplay:hover .pbtn{transform:scale(1.06)}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.video figcaption{font:14px/1.7 var(--ui);color:var(--mute);margin-top:8px}
+.video figcaption a{color:var(--gold)}
+/* نافذة الهامش */
+.fnpop{position:absolute;z-index:20;max-height:60vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);
+border-radius:12px;box-shadow:0 18px 40px -12px rgb(0 0 0/.35);font:15px/1.8 var(--ui)}
+.fnhead{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 6px;padding-inline-start:14px;border-bottom:1px solid var(--line);color:var(--gold);font-weight:600;font-size:13px}
+.fnhead button{width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.fnhead button:hover{background:var(--goldbg);color:var(--ink)}
+.fnbody{padding:10px 14px 14px}
+.fnbody a{color:var(--gold);overflow-wrap:anywhere}
+a.fnref[aria-expanded=true]{background:var(--goldbg);border-radius:4px}
+@media (max-width:600px){.fnpop{position:fixed;inset:auto 0 0 0;max-height:55vh;border-radius:16px 16px 0 0;border-inline:0;border-bottom:0}}
+.fnref{padding:2px 4px;margin-inline:-2px}
+/* بطاقة السؤال */
+.takeshare{margin-top:12px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);
+background:var(--paper);color:var(--gold);font:600 15px/1.3 var(--ui);cursor:pointer}
+.takeshare:hover{background:var(--gold);color:#fff}
+.takeshare:disabled{opacity:.6;cursor:wait}
+.cardbox{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgb(0 0 0/.55)}
+.cardbox[hidden]{display:none}
+.cardpanel{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border-radius:16px;box-shadow:0 24px 60px -12px rgb(0 0 0/.5)}
+.cardpanel img{display:block;width:calc(100% - 28px);margin:14px auto 0;border-radius:8px;border:1px solid var(--line)}
+.cardhint{font:14px/1.6 var(--ui);color:var(--mute);margin:10px 14px 0;text-align:center}
+.cardbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+.cardbtns button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.2 var(--ui);cursor:pointer}
+.cardbtns button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box h3{display:flex;align-items:center;gap:8px}
+.bi{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
