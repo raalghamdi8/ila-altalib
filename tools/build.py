@@ -57,8 +57,10 @@ def video_card(vid, title, note="", start=None):
     return (f'<figure class="video" data-id="{vid}"' + (f' data-start="{start}"' if start else "") + '>'
             f'<button type="button" class="vplay" aria-label="تشغيل الفيديو: {html.escape(title)}">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pbtn" aria-hidden="true"></span></button>'
-            f'<figcaption><strong>{html.escape(title)}</strong>' + (f" · {note}" if note else "") +
-            f' · <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">شاهده على يوتيوب</a></figcaption></figure>')
+            f'<figcaption><strong>{html.escape(title)}</strong>' + (f" · {note}" if note else "")
+            # إن كان السطر التعريفي فيه رابط (مثل رابط اللقاء الكامل) لا نضيف رابطًا ثانيًا يربك القارئ
+            + ("" if "<a " in note else f' · <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">شاهده على يوتيوب</a>')
+            + '</figcaption></figure>')
 
 
 def place_clips(body, clips):
