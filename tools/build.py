@@ -33,9 +33,43 @@ EMAIL = "raalghamdi8@kau.edu.sa"
 VIDEOS = {
     "fn11": {"title": "لقاء حواري مع ريان: Beyond CPIT221 — What is Next?", "note": "لقاء كامل، نحو ساعتين"},
     "fn12": {"title": "توثيق سيناريو الرسالة التي غيّرت نتيجة ثمانين طالبًا، مع نماذج الرسائل الحقيقية"},
-    "fn13": {"title": "جلسة حوارية مع فيصل الشهري: تعزيز المهارات خارج أسوار الجامعة", "note": "سلّم المهارات، 2021"},
+    "fn13": {"id": "IpdGqU9yncU", "title": "فيصل: الفرق بين الدراسة النظرية وواقع العمل",
+             "note": 'مقطع من جلسة حوارية مع فيصل الشهري · <a href="https://www.youtube.com/watch?v=i27g6Q5W_V4" target="_blank" rel="noopener">اللقاء الكامل (ساعتان)</a>'},
     "fn18": {"title": "بودكاست رشفة: مقتطفات في القانون مع أمجد الحربي", "note": "اللجنة الاجتماعية في كلية الحاسبات، 2022"},
 }
+# مقاطع قصيرة من قناة «سلّم المهارات» توضع في آخر القسم الذي يبدأ عنوانه بالنص المذكور:
+# {رقم الفصل: [(بداية عنوان القسم، معرّف يوتيوب، العنوان، سطر تعريفي)]}
+SKILLS = "سلّم المهارات"
+RASHFA = "د. رائد الغامدي · بودكاست رشفة"
+FAISAL = "فيصل الشهري · " + SKILLS
+CLIPS = {
+    4: [("ما الذي يشعلك فعلاً", "3p91ao-K2XU", "أهمية الهوايات ودورها في تعزيز الشغف بالتخصص", SKILLS)],
+    5: [("فخ المقارنة", "mMhYAwZW6_U", "ضرورة إدراك نقاط الضعف والتوقف عن المقارنة بالآخرين", RASHFA)],
+    7: [("القاعة والنادي والمسابقة", "qcjMTZs-GG8", "الأنشطة اللاصفية ودورها في تنمية المهارات وصقل شخصية الطالب", SKILLS)],
+    9: [("الفكرة وحدها لا تكفي", "Bvgyta5Ajs4", "لماذا يجب أن تُبرز نفسك وتميّزها؟", FAISAL)],
+    11: [("خالد وثامر وفيصل", "XfQNPTO02pU", "كيف تفيدك شبكة علاقاتك الاحترافية في اقتناص الفرص؟", FAISAL),
+         ("خارج القاعة عالم", "rAf_iCTCo1s", "التدريب الصيفي وضرورة استثمار الفرص", RASHFA)],
+}
+
+
+def video_card(vid, title, note="", start=None):
+    return (f'<figure class="video" data-id="{vid}"' + (f' data-start="{start}"' if start else "") + '>'
+            f'<button type="button" class="vplay" aria-label="تشغيل الفيديو: {html.escape(title)}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pbtn" aria-hidden="true"></span></button>'
+            f'<figcaption><strong>{html.escape(title)}</strong>' + (f" · {note}" if note else "") +
+            f' · <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">شاهده على يوتيوب</a></figcaption></figure>')
+
+
+def place_clips(body, clips):
+    for head, vid, title, note in clips:
+        m = re.search(r'<h2 id="s\d+">.*?</a>' + re.escape(head), body)
+        if not m: print("  ! لم يُعثر على القسم:", head); continue
+        nxt = re.compile(r'<h2 |<aside class="box').search(body, m.end())
+        pos = nxt.start() if nxt else len(body)
+        body = body[:pos] + video_card(vid, title, note) + "\n" + body[pos:]
+    return body
+
+
 YT = re.compile(r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/)([\w-]{11})")
 
 STAGES = [
@@ -378,17 +412,12 @@ def main(docx):
         for fid in fns:
             m = YT.search(str(notes[fid]))
             if not m: continue
-            vid = m.group(1); opt = VIDEOS.get(fid, {})
+            opt = VIDEOS.get(fid, {}); vid = opt.get("id") or m.group(1)
             auto = re.sub(r"https?://\S+", "", text(notes[fid])).replace("↩︎", "").strip(" ،,:")
-            vt = opt.get("title") or auto
-            vd = opt.get("note", "")
-            st = opt.get("start")
-            card = (f'<figure class="video" data-id="{vid}"' + (f' data-start="{st}"' if st else "") + '>'
-                    f'<button type="button" class="vplay" aria-label="تشغيل الفيديو: {html.escape(vt)}">'
-                    f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pbtn" aria-hidden="true"></span></button>'
-                    f'<figcaption><strong>{html.escape(vt)}</strong>' + (f" · {vd}" if vd else "") +
-                    f' · <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">شاهده على يوتيوب</a></figcaption></figure>')
+            card = video_card(vid, opt.get("title") or auto, opt.get("note", ""), opt.get("start"))
             body = re.sub(rf'(id="ref{fid}".*?</p>)', lambda mm: mm.group(1) + card, body, count=1, flags=re.S)
+        if isinstance(page, int) and page in CLIPS:
+            body = place_clips(body, CLIPS[page])
         fn_html = ""
         for fid in fns:
             li = BeautifulSoup(str(notes[fid]), "html.parser").li
