@@ -31,7 +31,7 @@ EMAIL = "raalghamdi8@kau.edu.sa"
 # هنا يمكن تحسين العنوان أو إضافة المدة أو نقطة البداية (بالثواني) لفيديو بعينه:
 # {رقم الهامش: {"title": ..., "note": ..., "start": ثواني}}
 VIDEOS = {
-    "fn11": {"title": "لقاء حواري مع ريان: Beyond CPIT221 — What is Next?", "note": "لقاء كامل، نحو ساعتين"},
+    "fn11": {"title": "لقاء حواري مع ريان: Beyond CPIT221 — What is Next?", "note": "يبدأ من الدقيقة 50:15 من لقاء مدته نحو ساعتين", "start": 3015},
     "fn12": {"title": "توثيق سيناريو الرسالة التي غيّرت نتيجة ثمانين طالبًا، مع نماذج الرسائل الحقيقية"},
     "fn13": {"id": "IpdGqU9yncU", "title": "فيصل: الفرق بين الدراسة النظرية وواقع العمل",
              "note": 'مقطع من جلسة حوارية مع فيصل الشهري · <a href="https://www.youtube.com/watch?v=i27g6Q5W_V4" target="_blank" rel="noopener">اللقاء الكامل (ساعتان)</a>'},
@@ -59,7 +59,7 @@ def video_card(vid, title, note="", start=None):
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pbtn" aria-hidden="true"></span></button>'
             f'<figcaption><strong>{html.escape(title)}</strong>' + (f" · {note}" if note else "")
             # إن كان السطر التعريفي فيه رابط (مثل رابط اللقاء الكامل) لا نضيف رابطًا ثانيًا يربك القارئ
-            + ("" if "<a " in note else f' · <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">شاهده على يوتيوب</a>')
+            + ("" if "<a " in note else f' · <a href="https://www.youtube.com/watch?v={vid}' + (f"&amp;t={start}s" if start else "") + '" target="_blank" rel="noopener">شاهده على يوتيوب</a>')
             + '</figcaption></figure>')
 
 
