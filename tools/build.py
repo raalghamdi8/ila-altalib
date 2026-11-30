@@ -37,14 +37,15 @@ VIDEOS = {
              "note": 'مقطع من جلسة حوارية مع فيصل الشهري · <a href="https://www.youtube.com/watch?v=i27g6Q5W_V4" target="_blank" rel="noopener">اللقاء الكامل (ساعتان)</a>'},
     "fn18": {"title": "بودكاست رشفة: مقتطفات في القانون مع أمجد الحربي", "note": "اللجنة الاجتماعية في كلية الحاسبات، 2022"},
 }
-# مقاطع قصيرة من قناة «سلّم المهارات» توضع في آخر القسم الذي يبدأ عنوانه بالنص المذكور:
+# مقاطع قصيرة من قناة «سلّم المهارات» توضع في آخر القسم الذي يبدأ عنوانه بالنص المذكور،
+# أو بعد صورة بعينها إذا كتبت "img:اسم-الصورة" (مثل img:image42):
 # {رقم الفصل: [(بداية عنوان القسم، معرّف يوتيوب، العنوان، سطر تعريفي)]}
 SKILLS = "سلّم المهارات"
 RASHFA = "د. رائد الغامدي · بودكاست رشفة"
 FAISAL = "فيصل الشهري · " + SKILLS
 CLIPS = {
     4: [("ما الذي يشعلك فعلاً", "3p91ao-K2XU", "أهمية الهوايات ودورها في تعزيز الشغف بالتخصص", SKILLS)],
-    5: [("فخ المقارنة", "mMhYAwZW6_U", "ضرورة إدراك نقاط الضعف والتوقف عن المقارنة بالآخرين", RASHFA)],
+    5: [("img:image42", "mMhYAwZW6_U", "ضرورة إدراك نقاط الضعف والتوقف عن المقارنة بالآخرين", RASHFA)],
     7: [("القاعة والنادي والمسابقة", "qcjMTZs-GG8", "الأنشطة اللاصفية ودورها في تنمية المهارات وصقل شخصية الطالب", SKILLS)],
     9: [("الفكرة وحدها لا تكفي", "Bvgyta5Ajs4", "لماذا يجب أن تُبرز نفسك وتميّزها؟", FAISAL)],
     11: [("خالد وثامر وفيصل", "XfQNPTO02pU", "كيف تفيدك شبكة علاقاتك الاحترافية في اقتناص الفرص؟", FAISAL),
@@ -62,6 +63,11 @@ def video_card(vid, title, note="", start=None):
 
 def place_clips(body, clips):
     for head, vid, title, note in clips:
+        if head.startswith("img:"):
+            m = re.search(r'<figure class="fig">(?:(?!</figure>).)*?img/' + re.escape(head[4:]) + r'\.webp.*?</figure>', body, re.S)
+            if not m: print("  ! لم يُعثر على الصورة:", head); continue
+            body = body[:m.end()] + video_card(vid, title, note) + "\n" + body[m.end():]
+            continue
         m = re.search(r'<h2 id="s\d+">.*?</a>' + re.escape(head), body)
         if not m: print("  ! لم يُعثر على القسم:", head); continue
         nxt = re.compile(r'<h2 |<aside class="box').search(body, m.end())
